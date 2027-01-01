@@ -35,7 +35,7 @@
       ],
       "source": {
         "source": "npm",
-        "package": "@xerilium/catalyst-plugin"
+        "package": "@xerilium/catalyst"
       },
       "category": "development"
     }
