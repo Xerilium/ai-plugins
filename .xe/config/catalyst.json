@@ -1,5 +1,16 @@
 {
   "labels": {
     "style": "key-value"
+  },
+  "traceability": {
+    "paths": {
+      "code": [
+        "scripts/",
+        ".github/"
+      ],
+      "test": [
+        "tests/"
+      ]
+    }
   }
 }

@@ -1,0 +1,31 @@
+# @req FR:devops-build/ci.@gh-action
+name: PR build
+
+# @req FR:devops-build/ci.triggers
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# @req FR:devops-build/ci.least-privilege
+permissions:
+  contents: read
+
+jobs:
+  # @req FR:devops-build/ci.test
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # @req FR:devops-build/ci.pinned-tools
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+          # The scripts use Node built-ins only, so there is nothing to install.
+      - run: npm test
+      - run: npm run check:listing
